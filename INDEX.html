@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propose Day Experience</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(to bottom, #fff5f7 0%, #ffead2 100%);
+            --pink-text: #d63384;
+            --accent-pink: #ff8fa3;
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+
+        body, html {
+            margin: 0; padding: 0; min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg-gradient);
+            display: flex; justify-content: center; align-items: flex-start;
+            overflow-x: hidden;
+        }
+
+        /* Falling Hearts Background */
+        #bg-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .heart-particle { position: absolute; color: var(--accent-pink); animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        /* Navigation & Containers */
+        .section { display: none; width: 90%; max-width: 400px; padding: 40px 0; z-index: 10; animation: fadeIn 0.6s ease; }
+        .active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Shared Card UI */
+        .card { background: var(--glass); backdrop-filter: blur(10px); border-radius: 35px; padding: 30px 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.05); position: relative; text-align: center; }
+        .mac-dots { position: absolute; top: 20px; left: 20px; display: flex; gap: 6px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .btn-main { background: #f06292; color: white; border: none; padding: 12px 40px; border-radius: 25px; font-weight: bold; cursor: pointer; margin-top: 20px; box-shadow: 0 8px 15px rgba(240, 98, 146, 0.3); transition: 0.2s; }
+        .btn-main:active { transform: scale(0.95); }
+
+        /* --- NOTE SECTION --- */
+        .note-inner { background: #fff; border: 1px dashed #ffc1cc; border-radius: 25px; overflow: hidden; margin-top: 15px; }
+        .note-header { background: #ffe4e8; padding: 15px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+        .note-text { padding: 25px; text-align: left; color: #555; line-height: 1.6; display: none; font-size: 0.95rem; }
+
+        /* --- MUSIC SECTION --- */
+        .cassette { border-radius: 20px; padding: 15px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.5); position: relative; }
+        .cassette-body { border-radius: 15px; padding: 20px; text-align: center; }
+        .cassette-reels { background: #4e342e; height: 40px; width: 100px; margin: 15px auto; border-radius: 10px; display: flex; justify-content: space-around; align-items: center; }
+        .reel { width: 25px; height: 25px; border: 3px dashed #8d6e63; border-radius: 50%; }
+        .playing .reel { animation: spin 4s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .play-pause { background: #f06292; color: white; border: none; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; }
+
+        /* --- GAME SECTION --- */
+        .game-stats { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
+        .stat-box { background: white; padding: 15px; border-radius: 20px; flex: 1; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.03); }
+        .stat-label { font-size: 0.7rem; color: #888; text-transform: uppercase; }
+        .stat-val { font-size: 1.5rem; color: var(--pink-text); font-weight: bold; }
+        #game-canvas { background: white; border-radius: 25px; width: 100%; height: 350px; position: relative; overflow: hidden; cursor: crosshair; }
+        #catcher { position: absolute; bottom: 10px; width: 60px; height: 40px; background: url('https://cdn-icons-png.flaticon.com/512/3077/3077180.png') no-repeat center/contain; transition: left 0.1s; }
+        .falling-game-heart { position: absolute; font-size: 25px; }
+    </style>
+</head>
+<body>
+
+    <div id="bg-hearts"></div>
+
+    <div class="section active" id="sec-1">
+        <div class="card">
+            <div class="mac-dots">
+                <div class="dot" style="background: #ff5f56;"></div>
+                <div class="dot" style="background: #ffbd2e;"></div>
+                <div class="dot" style="background: #27c93f;"></div>
+            </div>
+            <p style="font-size: 0.7rem; color: #ff8fa3; letter-spacing: 2px; margin-top: 15px;">VALENTINE</p>
+            <h1 style="color: var(--pink-text); font-family: Georgia; font-size: 2.2rem; margin: 15px 0;">Will You Be My<br>Valentine?💫</h1>
+            <p style="color: #666; font-size: 0.9rem;">For Propose Day, something honest I wanted to share.</p>
+            <button class="btn-main" onclick="nav('sec-2')">Open</button>
+        </div>
+    </div>
+
+    <div class="section" id="sec-2">
+        <p style="text-align:center; font-size: 0.7rem; color: #888; letter-spacing: 3px;">A PROPOSE DAY NOTE</p>
+        <h2 style="text-align:center; color: var(--pink-text); font-family: Georgia; font-size: 2rem; margin: 10px 0;">Hey Love🤍</h2>
+        <div class="card" style="padding: 10px;">
+            <img src="cat.jpeg" style="width: 80px; margin: 10px auto; display: block;">
+            <div class="note-inner">
+                <div class="note-header" onclick="toggleNote()">
+                    <span style="color: var(--pink-text); font-weight: 600;">A Propose Day Note</span>
+                    <span id="note-status">💌 Tap to open</span>
+                </div>
+                <div class="note-text" id="note-body">
+                   Listen, I love you. It's that clear, that simple. And I know sometimes I can be a disappointment, that I rarely know what I want or think before I act,but you should know that in half a lifetime of spectacular messes, you are the very first thing that's felt right. <br><br>When you hold me tight in your arm, I forget every sadness and worry and be happy. You are the person with whom I can share all my emotions and feelings. I love you forever. Happy Propose Day Dear!
+                   
+                    <button class="btn-main" style="width: 100%;" onclick="nav('sec-3')">Listen to Music 🎵</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" id="sec-3">
+        <p style="text-align:center; color: #888; font-size: 0.9rem;">Thought you might like these</p>
+        <h1 style="text-align:center; color: var(--pink-text); font-family: Georgia; font-size: 2.2rem; margin: 0 0 20px 0;">Some Music</h1>
+        
+        <div class="cassette" style="background: #ffe0b2;">
+            <div class="cassette-body" style="background: #fff3e0;">
+                <h3 style="margin:0;">Tum Ho Toh</h3>
+                <p style="font-size: 0.8rem; color: #e65100;">Calm, steady kind of feeling</p>
+                <div class="cassette-reels"><div class="reel"></div><div class="reel"></div></div>
+                <button class="play-pause"  onclick="toggleMusic(this)">▶</button>
+                <a href="https://youtu.be/rOUuGvJkBrQ?si=DGGwrWrsnYDEyE_O"></a>
+            </div>
+        </div>
+
+        <div class="cassette" style="background: #b2dfdb;">
+            <div class="cassette-body" style="background: #e0f2f1;">
+                <h3 style="margin:0;">Dooron Dooron</h3>
+                <p style="font-size: 0.8rem; color: #00695c;">Soft and easy</p>
+                <div class="cassette-reels"><div class="reel"></div><div class="reel"></div></div>
+                <button class="play-pause" data-src="H:\propose day\Dooron Dooron.mp3" onclick="toggleMusic(this)">▶</button>
+            <a href="https://youtu.be/9T-Zbxg9X_4?si=7TSr8WUjKo8JXu2-"></a>
+            </div>
+        </div>
+
+        <button class="btn-main" style="width: 100%;" onclick="nav('sec-4')">Let's Play a Game! 🎮</button>
+    </div>
+
+    <div class="section" id="sec-4">
+        <p style="text-align:center; color: #888; font-size: 0.8rem; letter-spacing: 2px;">JUST FOR FUN</p>
+        <h1 style="text-align:center; color: var(--pink-text); font-family: Georgia; font-size: 2.2rem; margin: 5px 0;">Catch the Hearts</h1>
+        
+        <div class="game-stats">
+            <div class="stat-box"><div class="stat-label">Caught</div><div class="stat-val" id="score">0</div></div>
+            <div class="stat-box"><div class="stat-label">Missed</div><div class="stat-val" id="missed">0/3</div></div>
+            <div class="stat-box"><div class="stat-label">Goal</div><div class="stat-val">12</div></div>
+        </div>
+
+        <div id="game-canvas">
+            <div id="catcher"></div>
+            <div id="game-overlay" style="position: absolute; inset: 0; background: rgba(255,255,255,0.9); display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <p style="color: var(--pink-text); font-family: Georgia; font-size: 1.2rem;">Ready to catch some hearts?</p>
+                <button class="btn-main" onclick="startGame()">Start Game</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* BACKGROUND */
+        function createBGHeart() {
+            const h = document.createElement('div');
+            h.className = 'heart-particle';
+            h.innerHTML = '❣';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = Math.random() * 15 + 10 + 'px';
+            h.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.getElementById('bg-hearts').appendChild(h);
+            setTimeout(() => h.remove(), 6000);
+        }
+        setInterval(createBGHeart, 400);
+
+        /* NAV */
+        function nav(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        /* NOTE */
+        function toggleNote() {
+            const b = document.getElementById('note-body');
+            const s = document.getElementById('note-status');
+            const isOpen = b.style.display === 'block';
+            b.style.display = isOpen ? 'none' : 'block';
+            s.innerText = isOpen ? '💌 Tap to open' : '💌 Tap to fold back';
+        }
+
+        /* MUSIC */
+        function toggleMusic(btn) {
+            const cassette = btn.closest('.cassette');
+            const isPlaying = cassette.classList.contains('playing');
+            document.querySelectorAll('.cassette').forEach(c => {
+                c.classList.remove('playing');
+                c.querySelector('button').innerText = '▶';
+            });
+            if (!isPlaying) {
+                cassette.classList.add('playing');
+                btn.innerText = '⏸';
+            }
+        }
+
+        /* GAME LOGIC */
+        let score = 0, missed = 0, gameActive = false;
+        const canvas = document.getElementById('game-canvas');
+        const catcher = document.getElementById('catcher');
+
+        // Mouse/Touch move
+        canvas.addEventListener('mousemove', e => {
+            let rect = canvas.getBoundingClientRect();
+            let x = e.clientX - rect.left - 30;
+            catcher.style.left = Math.max(0, Math.min(x, rect.width - 60)) + 'px';
+        });
+
+        function startGame() {
+            score = 0; missed = 0; gameActive = true;
+            document.getElementById('game-overlay').style.display = 'none';
+            document.getElementById('score').innerText = '0';
+            document.getElementById('missed').innerText = '0/3';
+            spawnHeart();
+        }
+
+        function spawnHeart() {
+            if (!gameActive) return;
+            const h = document.createElement('div');
+            h.className = 'falling-game-heart';
+            h.innerHTML = '❤️';
+            h.style.left = Math.random() * (canvas.offsetWidth - 30) + 'px';
+            h.style.top = '-40px';
+            canvas.appendChild(h);
+
+            let top = -40;
+            let interval = setInterval(() => {
+                top += 4;
+                h.style.top = top + 'px';
+
+                // Check collision
+                let cRect = catcher.getBoundingClientRect();
+                let hRect = h.getBoundingClientRect();
+
+                if (hRect.bottom >= cRect.top && hRect.right >= cRect.left && hRect.left <= cRect.right) {
+                    score++;
+                    document.getElementById('score').innerText = score;
+                    h.remove();
+                    clearInterval(interval);
+                    if (score >= 12) endGame(true);
+                } else if (top > canvas.offsetHeight) {
+                    missed++;
+                    document.getElementById('missed').innerText = `${missed}/3`;
+                    h.remove();
+                    clearInterval(interval);
+                    if (missed >= 3) endGame(false);
+                }
+            }, 20);
+
+            setTimeout(spawnHeart, 1000);
+        }
+
+        function endGame(win) {
+            gameActive = false;
+            const overlay = document.getElementById('game-overlay');
+            overlay.style.display = 'flex';
+            overlay.innerHTML = `
+                <h2 style="color:var(--pink-text)">${win ? 'YOU WON! ❤️' : 'GAME OVER'}</h2>
+                <p>${win ? 'You caught my heart!' : 'Try again?'}</p>
+                <button class="btn-main" onclick="startGame()">Restart</button>
+                
+
+            `;
+        }
+    </script>
+</body>
+</html>
